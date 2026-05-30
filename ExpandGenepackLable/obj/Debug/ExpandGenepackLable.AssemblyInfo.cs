@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ExpandGenepackLable")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+97a182ed7ae995454903af4b836f48f39ecbb72f")]
 [assembly: System.Reflection.AssemblyProductAttribute("ExpandGenepackLable")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ExpandGenepackLable")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -6,4 +6,11 @@
       <xpath>/Defs/ThingDef[defName="RK_Apparel_SpaceArmorHelmet"]/apparel/tags/li[text()="RK_ApparelTag_HideEar"]</xpath>
     </match>
   </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="RK_Apparel_VacsuitHelmet"]/apparel/tags/li[text()="RK_ApparelTag_HideEar"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>/Defs/ThingDef[defName="RK_Apparel_VacsuitHelmet"]/apparel/tags/li[text()="RK_ApparelTag_HideEar"]</xpath>
+    </match>
+  </Operation>
 </Patch>

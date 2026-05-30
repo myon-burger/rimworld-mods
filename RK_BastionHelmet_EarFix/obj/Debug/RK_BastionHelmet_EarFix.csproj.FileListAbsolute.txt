@@ -1,0 +1,10 @@
+D:\01_CS\06_rimworld\RK_BastionHelmet_EarFix\Assemblies\RK_BastionHelmet_EarFix.dll
+D:\01_CS\06_rimworld\RK_BastionHelmet_EarFix\Assemblies\RK_BastionHelmet_EarFix.pdb
+D:\01_CS\06_rimworld\RK_BastionHelmet_EarFix\obj\Debug\RK_BastionHelmet_EarFix.csproj.AssemblyReference.cache
+D:\01_CS\06_rimworld\RK_BastionHelmet_EarFix\obj\Debug\RK_BastionHelmet_EarFix.GeneratedMSBuildEditorConfig.editorconfig
+D:\01_CS\06_rimworld\RK_BastionHelmet_EarFix\obj\Debug\RK_BastionHelmet_EarFix.AssemblyInfoInputs.cache
+D:\01_CS\06_rimworld\RK_BastionHelmet_EarFix\obj\Debug\RK_BastionHelmet_EarFix.AssemblyInfo.cs
+D:\01_CS\06_rimworld\RK_BastionHelmet_EarFix\obj\Debug\RK_BastionHelmet_EarFix.csproj.CoreCompileInputs.cache
+D:\01_CS\06_rimworld\RK_BastionHelmet_EarFix\obj\Debug\RK_BastionHelmet_EarFix.sourcelink.json
+D:\01_CS\06_rimworld\RK_BastionHelmet_EarFix\obj\Debug\RK_BastionHelmet_EarFix.dll
+D:\01_CS\06_rimworld\RK_BastionHelmet_EarFix\obj\Debug\RK_BastionHelmet_EarFix.pdb

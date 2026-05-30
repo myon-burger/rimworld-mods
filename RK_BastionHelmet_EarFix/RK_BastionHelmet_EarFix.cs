@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
@@ -20,6 +21,13 @@ namespace RK_BastionHelmet_EarFix
 
     public static class Helper
     {
+        // 대상 헬멧 목록 정의
+        private static readonly string[] TargetHelmets = new[]
+        {
+            "RK_Apparel_SpaceArmorHelmet",
+            "RK_Apparel_VacsuitHelmet"
+        };
+
         // 대상 헬멧(RK_Apparel_SpaceArmorHelmet) 착용 여부 확인
         public static bool HasTargetHelmet(Pawn pawn)
         {
@@ -28,7 +36,8 @@ namespace RK_BastionHelmet_EarFix
             var worn = pawn.apparel.WornApparel;
             for (int i = 0; i < worn.Count; i++)
             {
-                if (worn[i].def.defName == "RK_Apparel_SpaceArmorHelmet") return true;
+                if (TargetHelmets.Contains(worn[i].def.defName))
+                    return true;
             }
             return false;
         }
