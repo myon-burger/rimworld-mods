@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <RK_Setting_HideDrafted>Hide ears when drafted</RK_Setting_HideDrafted>
+  <RK_Setting_HideDrafted_Tooltip>If checked, helmets will hide ears while the pawn is drafted.</RK_Setting_HideDrafted_Tooltip>
+  <RK_Setting_HideOutdoors>Hide ears outdoors</RK_Setting_HideOutdoors>
+  <RK_Setting_HideOutdoors_Tooltip>If checked, helmets will hide ears when the pawn is outdoors.</RK_Setting_HideOutdoors_Tooltip>
+</LanguageData>

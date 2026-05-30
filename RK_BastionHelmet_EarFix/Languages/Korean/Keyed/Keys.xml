@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <RK_Setting_HideDrafted>소집시 귀 숨기기</RK_Setting_HideDrafted>
+  <RK_Setting_HideDrafted_Tooltip>체크하면 소집 상태일 때 헬멧이 귀를 가립니다.</RK_Setting_HideDrafted_Tooltip>
+  <RK_Setting_HideOutdoors>실외 환경에서 귀 숨기기</RK_Setting_HideOutdoors>
+  <RK_Setting_HideOutdoors_Tooltip>체크하면 실외 환경에 있을 때 헬멧이 귀를 가립니다.</RK_Setting_HideOutdoors_Tooltip>
+</LanguageData>

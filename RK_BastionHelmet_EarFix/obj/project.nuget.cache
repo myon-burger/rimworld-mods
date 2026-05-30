@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "B4LBqpxUs+s=",
+  "success": true,
+  "projectFilePath": "D:\\01_CS\\06_rimworld\\RK_BastionHelmet_EarFix\\RK_BastionHelmet_EarFix.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\handj\\.nuget\\packages\\microsoft.netframework.referenceassemblies\\1.0.3\\microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
+    "C:\\Users\\handj\\.nuget\\packages\\microsoft.netframework.referenceassemblies.net48\\1.0.3\\microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

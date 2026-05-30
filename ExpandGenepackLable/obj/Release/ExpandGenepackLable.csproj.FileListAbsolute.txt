@@ -1,0 +1,9 @@
+D:\01_CS\06_rimworld\ExpandGenepackLable\bin\Release\ExpandGenepackLable.dll
+D:\01_CS\06_rimworld\ExpandGenepackLable\bin\Release\ExpandGenepackLable.pdb
+D:\01_CS\06_rimworld\ExpandGenepackLable\obj\Release\ExpandGenepackLable.csproj.AssemblyReference.cache
+D:\01_CS\06_rimworld\ExpandGenepackLable\obj\Release\ExpandGenepackLable.GeneratedMSBuildEditorConfig.editorconfig
+D:\01_CS\06_rimworld\ExpandGenepackLable\obj\Release\ExpandGenepackLable.AssemblyInfoInputs.cache
+D:\01_CS\06_rimworld\ExpandGenepackLable\obj\Release\ExpandGenepackLable.AssemblyInfo.cs
+D:\01_CS\06_rimworld\ExpandGenepackLable\obj\Release\ExpandGenepackLable.csproj.CoreCompileInputs.cache
+D:\01_CS\06_rimworld\ExpandGenepackLable\obj\Release\ExpandGenepackLable.dll
+D:\01_CS\06_rimworld\ExpandGenepackLable\obj\Release\ExpandGenepackLable.pdb

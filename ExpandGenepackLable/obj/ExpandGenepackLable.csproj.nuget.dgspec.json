@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "restore": {
+    "D:\\01_CS\\06_rimworld\\ExpandGenepackLable\\ExpandGenepackLable.csproj": {}
+  },
+  "projects": {
+    "D:\\01_CS\\06_rimworld\\ExpandGenepackLable\\ExpandGenepackLable.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\01_CS\\06_rimworld\\ExpandGenepackLable\\ExpandGenepackLable.csproj",
+        "projectName": "ExpandGenepackLable",
+        "projectPath": "D:\\01_CS\\06_rimworld\\ExpandGenepackLable\\ExpandGenepackLable.csproj",
+        "packagesPath": "C:\\Users\\handj\\.nuget\\packages\\",
+        "outputPath": "D:\\01_CS\\06_rimworld\\ExpandGenepackLable\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\handj\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "framework": "net48",
+            "targetAlias": "net48",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.300"
+      },
+      "frameworks": {
+        "net48": {
+          "framework": "net48",
+          "targetAlias": "net48",
+          "dependencies": {
+            "Microsoft.NETFramework.ReferenceAssemblies": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.0.3, )",
+              "autoReferenced": true
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

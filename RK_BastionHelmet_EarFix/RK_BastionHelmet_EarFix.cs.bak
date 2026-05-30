@@ -1,0 +1,156 @@
+using System.Reflection;
+using RimWorld;
+using Verse;
+using Verse.AI;
+using HarmonyLib;
+
+namespace RK_BastionHelmet_EarFix
+{
+    [StaticConstructorOnStartup]
+    public class Main
+    {
+        static Main()
+        {
+            var harmony = new Harmony("com.rkbastionhelmetearfix.patch");
+            harmony.PatchAll(Assembly.GetExecutingAssembly());
+        }
+    }
+
+    // --- 0. 헬멧 착용 여부 판별 ---
+    public static class Helper
+    {
+        public static bool HasTargetHelmet(Pawn pawn)
+        {
+            if (pawn?.apparel?.WornApparel == null) return false;
+            var worn = pawn.apparel.WornApparel;
+            for (int i = 0; i < worn.Count; i++)
+            {
+                if (worn[i].def.defName == "RK_Apparel_SpaceArmorHelmet")
+                    return true;
+            }
+            return false;
+        }
+
+        public static ThingDef HelmetDef => DefDatabase<ThingDef>.GetNamedSilentFail("RK_Apparel_SpaceArmorHelmet");
+    }
+
+    // --- 1. 상태 변경 감지 및 그래픽 새로고침 ---
+    [HarmonyPatch(typeof(Pawn_DraftController), nameof(Pawn_DraftController.Drafted), MethodType.Setter)]
+    public static class Pawn_DraftController_Drafted_Patch
+    {
+        public static void Postfix(Pawn_DraftController __instance)
+        {
+            if (Helper.HasTargetHelmet(__instance.pawn))
+            {
+                __instance.pawn.Drawer?.renderer?.SetAllGraphicsDirty();
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(Pawn_PathFollower), "TryEnterNextPathCell")]
+    public static class Pawn_PathFollower_TryEnterNextPathCell_Patch
+    {
+        public static void Postfix(Pawn ___pawn)
+        {
+            if (!EarFixMod.settings.checkIndoorOutdoor || ___pawn == null) return;
+
+            if (Helper.HasTargetHelmet(___pawn))
+            {
+                Map map = ___pawn.Map;
+                if (map == null) return;
+
+                Room currentRoom = ___pawn.GetRoom();
+                bool currentOutdoors = currentRoom == null || currentRoom.OutdoorsForWork;
+
+                IntVec3 nextCell = ___pawn.pather.nextCell;
+                Room nextRoom = nextCell.GetRoom(map);
+                bool nextOutdoors = nextRoom == null || nextRoom.OutdoorsForWork;
+
+                if (currentOutdoors != nextOutdoors)
+                {
+                    ___pawn.Drawer?.renderer?.SetAllGraphicsDirty();
+                }
+            }
+        }
+    }
+
+    // --- 2. 렌더링 시 장비 태그 조작 (Render Wrapping) ---
+    [HarmonyPatch(typeof(PawnRenderer), "DynamicDrawPhaseAt")]
+    public static class PawnRenderer_DynamicDrawPhaseAt_Patch
+    {
+        public static void Prefix(ref bool __state, Pawn ___pawn)
+        {
+            __state = RenderWrapperLogic.TryAddTag(___pawn);
+        }
+
+        public static void Postfix(ref bool __state)
+        {
+            RenderWrapperLogic.TryRemoveTag(__state);
+        }
+    }
+
+    [HarmonyPatch(typeof(PawnRenderer), nameof(PawnRenderer.RenderCache))]
+    public static class PawnRenderer_RenderCache_Patch
+    {
+        public static void Prefix(ref bool __state, Pawn ___pawn)
+        {
+            if (___pawn != null) 
+            {
+                __state = RenderWrapperLogic.TryAddTag(___pawn);
+            }
+        }
+
+        public static void Postfix(ref bool __state)
+        {
+            RenderWrapperLogic.TryRemoveTag(__state);
+        }
+    }
+
+    public static class RenderWrapperLogic
+    {
+        public static bool TryAddTag(Pawn pawn)
+        {
+            ThingDef def = Helper.HelmetDef;
+            if (def == null) return false;
+
+            if (Helper.HasTargetHelmet(pawn))
+            {
+                bool hide = pawn.Drafted;
+
+                if (!hide && EarFixMod.settings.checkIndoorOutdoor && pawn.Map != null && pawn.Position.IsValid)
+                {
+                    Room room = pawn.GetRoom();
+                    hide = room == null || room.OutdoorsForWork;
+                }
+
+                if (hide)
+                {
+                    lock (def.apparel.tags)
+                    {
+                        if (!def.apparel.tags.Contains("RK_ApparelTag_HideEar"))
+                        {
+                            def.apparel.tags.Add("RK_ApparelTag_HideEar");
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+
+        public static void TryRemoveTag(bool didAddTag)
+        {
+            if (didAddTag)
+            {
+                ThingDef def = Helper.HelmetDef;
+                if (def != null)
+                {
+                    lock (def.apparel.tags)
+                    {
+                        def.apparel.tags.Remove("RK_ApparelTag_HideEar");
+                    }
+                }
+            }
+        }
+    }
+}
